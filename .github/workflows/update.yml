@@ -1,0 +1,27 @@
+name: Update events
+on:
+  schedule:
+    # 8:43am and 9:13am in Arizona. The second run is a backup.
+    - cron: "43 15 * * *"
+    - cron: "13 16 * * *"
+  workflow_dispatch:
+  push:
+    paths: [update.py, custom.json, .github/workflows/update.yml]
+permissions:
+  contents: write
+concurrency: update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install playwright && playwright install --with-deps chromium
+      - run: python update.py
+      - run: |
+          git config user.name "Events updater"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add events.json
+          git diff --cached --quiet || (git commit -m "Update events" && git pull --rebase && git push)
