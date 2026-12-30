@@ -12,6 +12,15 @@ def parse(text):
     """'June 20 - 25, 2027 MST' -> (first day, line under the title)"""
     s = re.sub(r"\s+[A-Z]{2,4}$", "", re.sub(r"[\u2013\u2014]", "-", " ".join(text.split())))
     mon = "(" + "|".join(MONTHS) + ")"
+    # Runs past midnight: "January 24, 7:00pm - January 25, 2027 7:00pm"
+    t = r"(\d+(?::\d+)?\s*[ap]m)"
+    n = re.match(mon + r" (\d+)(?:, (\d{4}))?,?(?: from| at)? " + t + " - " + mon + r" (\d+), (\d{4}),?(?: at)? " + t + "$", s, re.I)
+    if n:
+        m1, d1, y1, t1, m2, d2, y2, t2 = n.groups()
+        end = datetime.date(int(y2), MONTHS.index(m2) + 1, int(d2))
+        start = datetime.date(int(y1 or y2), MONTHS.index(m1) + 1, int(d1))
+        if start > end: start = start.replace(year=start.year - 1)
+        return start.isoformat(), f"{t1} to {t2} the next day" if (end - start).days == 1 else f"{m1} {d1} to {m2 + ' ' if m2 != m1 else ''}{d2}"
     m = re.match(mon + r" (\d+)(?:, (\d{4}))?(?: - (?:" + mon + r" )?(\d+), (\d{4}))?(.*)$", s)
     if not m: raise ValueError("Could not read this date: " + text)
     m1, d1, y1, m2, d2, y2, rest = m.groups()
@@ -32,7 +41,12 @@ def build(rows, custom):
         title = " ".join(title.split())
         if title.lower() in REPEATING: continue
         i = re.search(r"/ev/\+([a-z0-9]+)", href)[1]
-        date, line = parse(when)
+        try:
+            date, line = parse(when)
+        except ValueError as err:
+            # One date we can't read shouldn't stop the whole list from updating.
+            print("SKIPPED", title, "|", err)
+            continue
         if title.startswith("Prayer Gathering:"): title = "Prayer Gathering"
         c = custom.get(i, {})
         out.append({"id": i, "date": date, "title": c.get("title", title), "line": c.get("line", line), "link": LINK + i})
