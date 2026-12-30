@@ -2,6 +2,7 @@
 import json, re, sys, datetime
 from zoneinfo import ZoneInfo
 CAL = "https://subsplash.com/+f31f/lb/ca/+dg7y4p6?embed&branding"
+HANGOUTS = "https://subsplash.com/+f31f/lb/ca/+chz9md5?embed&branding"
 LINK = "https://subsplash.com/+f31f/lb/ev/+"
 MONTHS = "January February March April May June July August September October November December".split()
 # These repeat on their own on the homepage, so skip them here.
@@ -47,8 +48,28 @@ def read():
         page.wait_for_timeout(3000)
         return page.eval_on_selector_all('a[href*="/lb/ev/+"]', "a=>a.map(e=>[e.querySelector('h2').innerText,e.querySelector('h3').innerText,e.getAttribute('href')])")
 
+def read_hangouts():
+    """The Hangouts calendar is often empty, so an empty list only counts if Subsplash says so."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        page = p.chromium.launch().new_page()
+        page.goto(HANGOUTS, wait_until="domcontentloaded", timeout=60000)
+        page.wait_for_function("""()=>document.querySelector('a[href*="/lb/ev/+"] h2') || /no upcoming events/i.test(document.body.innerText)""", timeout=60000)
+        page.wait_for_timeout(3000)
+        rows = page.eval_on_selector_all('a[href*="/lb/ev/+"]', "a=>a.map(e=>[e.querySelector('h2').innerText,e.querySelector('h3').innerText,e.getAttribute('href')])")
+        if not rows and "no upcoming events" not in page.inner_text("body").lower(): raise ValueError("Could not tell if the hangouts calendar is empty.")
+        return rows
+
 if __name__ == "__main__":
     events = build(read(), json.load(open("custom.json")))
     now = datetime.datetime.now(ZoneInfo("America/Phoenix"))
     json.dump({"updated": now.strftime("%Y-%m-%d"), "events": events}, open("events.json", "w"), indent=1, ensure_ascii=False)
     print(len(events), "events"); [print(e["date"], e["title"], "|", e["line"]) for e in events]
+    # Hangouts page. If this part fails, the homepage list above is already saved and the old hangouts list stays.
+    try:
+        rows = read_hangouts()
+        hangouts = build(rows, json.load(open("custom.json"))) if rows else []
+        json.dump({"updated": now.strftime("%Y-%m-%d"), "events": hangouts}, open("hangouts.json", "w"), indent=1, ensure_ascii=False)
+        print(len(hangouts), "hangouts"); [print(e["date"], e["title"], "|", e["line"]) for e in hangouts]
+    except Exception as err:
+        print("Hangouts were not updated:", err)
