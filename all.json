@@ -1,0 +1,240 @@
+{
+ "updated": "2026-12-31",
+ "main": "dg7y4p6",
+ "calendars": [
+  {
+   "id": "dg7y4p6",
+   "title": "Calendar"
+  },
+  {
+   "id": "bdqdd67",
+   "title": "Volunteer Calendars"
+  },
+  {
+   "id": "r8659n8",
+   "title": "Youth"
+  },
+  {
+   "id": "chz9md5",
+   "title": "Hangouts"
+  },
+  {
+   "id": "736dcxq",
+   "title": "Monthly"
+  }
+ ],
+ "events": [
+  {
+   "id": "7hd65m4",
+   "date": "2027-01-02",
+   "end": "2027-01-02",
+   "title": "Saturday Set Up",
+   "line": "7:30 to 8:30am, every Saturday",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": true,
+   "link": "https://passioncreek.church/setup/",
+   "button": "Learn More",
+   "image": "68c7f251-4bf7-45c2-a0b1-e2c271ae5e3c"
+  },
+  {
+   "id": "f9x6tr7",
+   "date": "2027-01-03",
+   "end": "2027-01-03",
+   "title": "Vision Sunday",
+   "line": "8:30a & 10:15a",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://passioncreek.church/teaching/the-year-to-hear/",
+   "button": "Learn More",
+   "image": "906a1c8f-67f7-4b17-b864-69af1a042686"
+  },
+  {
+   "id": "krq933p",
+   "date": "2027-01-03",
+   "end": "2027-01-03",
+   "title": "Start Here",
+   "line": "After each service, in the library",
+   "cals": [
+    "dg7y4p6",
+    "736dcxq"
+   ],
+   "repeats": true,
+   "link": "https://passioncreek.church/start/",
+   "button": "Learn More",
+   "image": "69ca7d89-6852-4181-bb85-06e2ec737ab7"
+  },
+  {
+   "id": "n6wxcn2",
+   "date": "2027-01-09",
+   "end": "2027-01-09",
+   "title": "Prayer Gathering: Desperation",
+   "line": "9:00 to 9:30am",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://passioncreek.church/teaching/the-year-to-hear/",
+   "button": "Learn More",
+   "image": "e9a3b0a3-0b52-4915-b3d5-ee07a2a3bf16"
+  },
+  {
+   "id": "w772m2k",
+   "date": "2027-01-10",
+   "end": "2027-01-10",
+   "title": "Passion Creek Turns 11!",
+   "line": "8:30a & 10:15a",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://subsplash.com/+f31f/lb/ev/+w772m2k",
+   "button": "Learn More",
+   "image": "1a4a7a35-af96-4875-b23c-8cad45080089"
+  },
+  {
+   "id": "22rhxqn",
+   "date": "2027-01-10",
+   "end": "2027-01-10",
+   "title": "Serve Here",
+   "line": "After each service, in the library",
+   "cals": [
+    "dg7y4p6",
+    "736dcxq"
+   ],
+   "repeats": true,
+   "link": "https://passioncreek.church/serve/",
+   "button": "Learn More",
+   "image": "24568206-56e5-41fa-b903-d1509f7da269"
+  },
+  {
+   "id": "g4tkxcz",
+   "date": "2027-01-16",
+   "end": "2027-01-16",
+   "title": "Prayer Gathering: Repentance",
+   "line": "9:00 to 9:30am",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://passioncreek.church/teaching/the-year-to-hear/",
+   "button": "Learn More",
+   "image": "886b5c5d-c281-4b3f-a194-23c40e71ced8"
+  },
+  {
+   "id": "2ps5crk",
+   "date": "2027-01-23",
+   "end": "2027-01-23",
+   "title": "Prayer Gathering: Presence",
+   "line": "9:00 to 9:30am",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://passioncreek.church/teaching/the-year-to-hear/",
+   "button": "Learn More",
+   "image": "9551ffe5-23ce-4f76-9565-73ab9c3c75b9"
+  },
+  {
+   "id": "wzpbjt6",
+   "date": "2027-01-24",
+   "end": "2027-01-24",
+   "title": "Groups Orientation",
+   "line": "After each service, in the library",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://subsplash.com/+f31f/lb/ev/+wzpbjt6",
+   "button": "Learn More",
+   "image": "5c209cc2-fad3-42ac-8c00-a1b4e0407863"
+  },
+  {
+   "id": "xkvdx37",
+   "date": "2027-01-24",
+   "end": "2027-01-25",
+   "title": "24 Hour Prayer",
+   "line": "7:00pm to 7:00pm the next day",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://nextsteps.pc.church/pray",
+   "button": "Claim A Slot",
+   "image": "91b04b83-9533-4441-93b0-f4a13900f32e"
+  },
+  {
+   "id": "tg6ctxf",
+   "date": "2027-01-30",
+   "end": "2027-01-30",
+   "title": "Prayer Gathering: Brokenhearted Boldness",
+   "line": "9:00 to 9:30am",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://passioncreek.church/teaching/the-year-to-hear/",
+   "button": "Learn More",
+   "image": "b1a9edd4-6b9e-41d8-8408-422605dbe519"
+  },
+  {
+   "id": "3v69fhp",
+   "date": "2027-01-31",
+   "end": "2027-01-31",
+   "title": "Worship Night",
+   "line": "5:00 to 6:00pm",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://subsplash.com/+f31f/lb/ev/+3v69fhp",
+   "button": "Learn More",
+   "image": "002f2c94-956e-4fb1-a4ea-30fcc7c37ef4"
+  },
+  {
+   "id": "7jsx4t5",
+   "date": "2027-02-07",
+   "end": "2027-05-30",
+   "title": "Together Groups Begin",
+   "line": "Weekly through May 30",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://passioncreek.church/groups/",
+   "button": "Learn More",
+   "image": "f9a19f33-7c94-474a-a5bb-1183371ae968"
+  },
+  {
+   "id": "bj2sy58",
+   "date": "2027-02-20",
+   "end": "2027-02-20",
+   "title": "Cultivate Women’s Conference",
+   "line": "10:00am to 1:00pm",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://passioncreek.churchcenter.com/registrations/events/4110720",
+   "button": "Sign Up Today",
+   "image": "386664a2-e093-482b-8356-40242d5fca4e"
+  },
+  {
+   "id": "zwsbh5j",
+   "date": "2027-06-20",
+   "end": "2027-06-25",
+   "title": "Kids Camp",
+   "line": "June 20 to 25, for 1st to 6th grade",
+   "cals": [
+    "dg7y4p6"
+   ],
+   "repeats": false,
+   "link": "https://passioncreek.church/kids-camp/",
+   "button": "Kids Camp Registration",
+   "image": "b4c591f7-d8de-4b01-aa75-5293dea67657"
+  }
+ ]
+}

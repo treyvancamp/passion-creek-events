@@ -1,8 +1,32 @@
 {
- "f9x6tr7": {"line": "8:30a & 10:15a"},
- "w772m2k": {"line": "8:30a & 10:15a"},
- "wzpbjt6": {"line": "After each service, in the library"},
- "7jsx4t5": {"title": "Together Groups Begin", "line": "Weekly through May 30"},
- "bj2sy58": {"title": "Cultivate Women’s Conference"},
- "zwsbh5j": {"line": "June 20 to 25, for 1st to 6th grade"}
+ "f9x6tr7": {
+  "line": "8:30a & 10:15a"
+ },
+ "w772m2k": {
+  "line": "8:30a & 10:15a"
+ },
+ "wzpbjt6": {
+  "line": "After each service, in the library"
+ },
+ "7jsx4t5": {
+  "title": "Together Groups Begin",
+  "line": "Weekly through May 30"
+ },
+ "bj2sy58": {
+  "title": "Cultivate Women’s Conference"
+ },
+ "zwsbh5j": {
+  "line": "June 20 to 25, for 1st to 6th grade"
+ },
+ "set up": {
+  "title": "Saturday Set Up"
+ },
+ "start here class": {
+  "title": "Start Here",
+  "line": "After each service, in the library"
+ },
+ "serve here class": {
+  "title": "Serve Here",
+  "line": "After each service, in the library"
+ }
 }

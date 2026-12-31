@@ -6,7 +6,7 @@ HANGOUTS = "https://subsplash.com/+f31f/lb/ca/+chz9md5?embed&branding"
 LINK = "https://subsplash.com/+f31f/lb/ev/+"
 MONTHS = "January February March April May June July August September October November December".split()
 # These repeat on their own on the homepage, so skip them here.
-REPEATING = {"start here", "serve here", "saturday set up", "saturday setup"}
+REPEATING = {"start here", "start here class", "serve here", "serve here class", "set up", "saturday set up", "saturday setup"}
 
 def parse(text):
     """'June 20 - 25, 2027 MST' -> (first day, line under the title)"""

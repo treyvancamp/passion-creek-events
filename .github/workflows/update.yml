@@ -6,7 +6,7 @@ on:
     - cron: "13 16 * * *"
   workflow_dispatch:
   push:
-    paths: [update.py, custom.json, .github/workflows/update.yml]
+    paths: [update.py, calendars.py, custom.json, .github/workflows/update.yml]
 permissions:
   contents: write
 concurrency: update
@@ -20,8 +20,17 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install playwright && playwright install --with-deps chromium
       - run: python update.py
+        id: homepage
+        continue-on-error: true
+      # Every calendar, for the Events page. If one of these fails, the other still updates.
+      - run: python calendars.py
+        id: events
+        continue-on-error: true
       - run: |
           git config user.name "Events updater"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add events.json hangouts.json
+          git add events.json hangouts.json all.json
           git diff --cached --quiet || (git commit -m "Update events" && git pull --rebase && git push)
+      # Say so if either list failed, after saving the one that worked.
+      - if: steps.homepage.outcome == 'failure' || steps.events.outcome == 'failure'
+        run: exit 1
